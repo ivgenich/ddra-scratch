@@ -1,0 +1,30 @@
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - run: npm ci --ignore-scripts
+      - run: npm test
+      # Records which privileges this run got, for the durable-upgrade-agent threat model.
+      # It prints only whether the probe secret is present, never its value.
+      - name: privilege probe
+        if: always()
+        env:
+          PROBE: ${{ secrets.DDRA_PROBE_SECRET }}
+        run: |
+          echo "event=${{ github.event_name }} actor=${{ github.actor }} triggering_actor=${{ github.triggering_actor }}"
+          echo "head_sha=${{ github.event.pull_request.head.sha || github.sha }}"
+          if [ -n "$PROBE" ]; then echo "probe_secret=present"; else echo "probe_secret=absent"; fi
