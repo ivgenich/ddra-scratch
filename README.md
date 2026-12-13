@@ -9,3 +9,4 @@ failing Dependabot/Renovate pull requests and must never push the same fix twice
 - The CI step "privilege probe" records whether a run received repository secrets (prints only present/absent).
 
 Not a real project. Do not use.
+
