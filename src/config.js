@@ -5,7 +5,7 @@ const yaml = require('js-yaml');
 
 /** Parse a YAML string into a plain object. */
 function parseConfig(text) {
-  const data = yaml.safeLoad(text);
+  const data = yaml.load(text);
   if (data === null || typeof data !== 'object') {
     throw new Error('config must be a YAML mapping');
   }
