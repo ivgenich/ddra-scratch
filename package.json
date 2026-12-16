@@ -9,7 +9,7 @@
     "test": "node --test"
   },
   "dependencies": {
-    "commander": "2.20.3",
+    "commander": "15.1.0",
     "js-yaml": "3.14.1",
     "uuid": "3.4.0"
   },
